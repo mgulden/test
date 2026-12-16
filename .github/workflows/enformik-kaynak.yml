@@ -24,7 +24,7 @@ jobs:
           cat pull.json
           echo "created=$(jq -r .created pull.json)" >> "$GITHUB_OUTPUT"
         env:
-          ENFORMIK_CI_RULE: 6dcd1aab-4a8d-4f00-b256-d7b4eb7c269d
+          ENFORMIK_CI_RULE: e34d6ef5-d1ac-4e1a-a9b9-1acbe55c397b
           ENFORMIK_ENVIRONMENT: 1ac1cc56-edda-4814-8514-a728a89803da
           ENFORMIK_CONSOLE_URL: https://console.eyote.com.tr
       - name: Dalı gönder ve çekme isteği aç
