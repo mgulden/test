@@ -1,0 +1,49 @@
+# .github/workflows/enformik-kaynak.yml
+# Platformdaki site kaynağını depoya çeker: `enformik` dalını gönderir, çekme isteği açar, görselleri CI çıktısı olarak yükler.
+name: Enformik kaynağını çek
+on:
+  workflow_dispatch:
+permissions:
+  id-token: write       # CI bağlantısı: işin kimlik belgesi
+  contents: write       # enformik dalını göndermek için
+  pull-requests: write  # çekme isteği açmak için
+jobs:
+  pull-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # dalın geçmişi gerekir; sığ klon `shallow_base` ile durur
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Platform kaynağını çek
+        id: pull
+        run: |
+          npx --yes ./tools/enformik-cli-1.4.0.tgz site source pull --json > pull.json
+          cat pull.json
+          echo "created=$(jq -r .created pull.json)" >> "$GITHUB_OUTPUT"
+        env:
+          ENFORMIK_CI_RULE: 6dcd1aab-4a8d-4f00-b256-d7b4eb7c269d
+          ENFORMIK_ENVIRONMENT: 1ac1cc56-edda-4814-8514-a728a89803da
+          ENFORMIK_CONSOLE_URL: https://console.eyote.com.tr
+      - name: Dalı gönder ve çekme isteği aç
+        if: steps.pull.outputs.created == 'true'
+        run: |
+          git push origin enformik
+          if git merge-base origin/main enformik > /dev/null 2>&1; then
+            if [ -z "$(gh pr list --head enformik --state open --json number --jq '.[0].number')" ]; then
+              gh pr create --base main --head enformik --title "Enformik: platform kaynağı" --body "Platformdaki site kaynağındaki değişiklikler."
+            fi
+          else
+            echo "::warning::enformik dalı main ile ortak geçmişe sahip değil; çekme isteği açılamaz. Yerelde: git fetch origin enformik && git merge --allow-unrelated-histories origin/enformik"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Görselleri CI çıktısı olarak yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-gorselleri
+          path: public/_media
+          retention-days: 7
+          if-no-files-found: ignore
