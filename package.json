@@ -1,0 +1,13 @@
+{
+  "name": "site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Enformik geliştirici sitesi başlangıç şablonu",
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "5.4.21"
+  }
+}
