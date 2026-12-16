@@ -25,8 +25,9 @@ jobs:
           echo "created=$(jq -r .created pull.json)" >> "$GITHUB_OUTPUT"
         env:
           ENFORMIK_CI_RULE: e34d6ef5-d1ac-4e1a-a9b9-1acbe55c397b
-          ENFORMIK_ENVIRONMENT: 1ac1cc56-edda-4814-8514-a728a89803da
-          ENFORMIK_CONSOLE_URL: https://console.eyote.com.tr
+  	  ENFORMIK_ENVIRONMENT: 1ac1cc56-edda-4814-8514-a728a89803da
+  	  ENFORMIK_CONSOLE_URL: https://console.eyote.com.tr
+  	  ENFORMIK_OAUTH_URL: https://oauth.eyote.com.tr
       - name: Dalı gönder ve çekme isteği aç
         if: steps.pull.outputs.created == 'true'
         run: |
