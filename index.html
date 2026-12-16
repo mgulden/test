@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Örnek İşletme</title>
+    <meta name="description" content="Örnek İşletme: hizmetlerimiz, hakkımızda ve iletişim bilgileri." />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="ust">
+      <div class="kap ust-ic">
+        <a class="marka" href="./index.html">Örnek İşletme</a>
+        <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+        <nav id="ana-menu" class="menu" aria-label="Ana menü">
+          <a href="#hizmetler">Hizmetler</a>
+          <a href="#hakkimizda">Hakkımızda</a>
+          <a href="#iletisim">İletişim</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="karsilama">
+        <div class="kap">
+          <h1>İşinizi büyüten sade ve güvenilir hizmet</h1>
+          <p class="giris">
+            Bu sayfa bir başlangıç örneğidir. Metinleri, renkleri ve bölümleri kendi işletmenize göre değiştirebilirsiniz.
+          </p>
+          <a class="dugme" href="#iletisim">Bize ulaşın</a>
+        </div>
+      </section>
+
+      <section id="hizmetler" class="bolum">
+        <div class="kap">
+          <h2>Hizmetlerimiz</h2>
+          <div class="kartlar">
+            <article class="kart">
+              <h3>Danışmanlık</h3>
+              <p>İhtiyacınızı birlikte netleştirir, size uygun bir plan hazırlarız.</p>
+            </article>
+            <article class="kart">
+              <h3>Uygulama</h3>
+              <p>Planı zamanında ve ölçülebilir sonuçlarla hayata geçiririz.</p>
+            </article>
+            <article class="kart">
+              <h3>Destek</h3>
+              <p>Sonrasında da yanınızdayız; sorularınıza hızlı yanıt veririz.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="hakkimizda" class="bolum acik">
+        <div class="kap dar">
+          <h2>Hakkımızda</h2>
+          <p>
+            Yıllardır müşterilerimizin yanında, açık iletişim ve düzenli çalışma ilkesiyle ilerliyoruz. Bu metni kendi
+            hikâyenizle değiştirin.
+          </p>
+        </div>
+      </section>
+
+      <section id="iletisim" class="bolum">
+        <div class="kap dar">
+          <h2>İletişim</h2>
+          <p>E-posta: <a href="mailto:bilgi@ornek.example">bilgi@ornek.example</a></p>
+          <p>Telefon: 0 (212) 000 00 00</p>
+          <p>Adres: Örnek Mahallesi, Örnek Sokak No: 1, İstanbul</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="alt">
+      <div class="kap">© <span data-yil>2026</span> Örnek İşletme. Tüm hakları saklıdır.</div>
+    </footer>
+  </body>
+</html>

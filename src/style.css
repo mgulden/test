@@ -1,0 +1,174 @@
+:root {
+  --renk-yazi: #1f2933;
+  --renk-soluk: #52606d;
+  --renk-vurgu: #0b6e4f;
+  --renk-vurgu-koyu: #095c42;
+  --renk-zemin: #ffffff;
+  --renk-acik: #f3f6f4;
+  --renk-cizgi: #d9e2dd;
+  --genislik: 64rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--renk-yazi);
+  background: var(--renk-zemin);
+}
+
+a {
+  color: var(--renk-vurgu);
+}
+
+.kap {
+  width: min(100% - 2rem, var(--genislik));
+  margin-inline: auto;
+}
+
+.kap.dar {
+  width: min(100% - 2rem, 42rem);
+}
+
+.ust {
+  border-bottom: 1px solid var(--renk-cizgi);
+  background: var(--renk-zemin);
+}
+
+.ust-ic {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.75rem;
+}
+
+.marka {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--renk-yazi);
+  text-decoration: none;
+}
+
+.menu {
+  display: none;
+  flex-basis: 100%;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.menu.acik {
+  display: flex;
+}
+
+.menu a {
+  padding: 0.5rem 0;
+  color: var(--renk-yazi);
+  text-decoration: none;
+}
+
+.menu a:hover {
+  color: var(--renk-vurgu);
+}
+
+.menu-dugme {
+  font: inherit;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--renk-cizgi);
+  border-radius: 0.375rem;
+  background: var(--renk-zemin);
+  cursor: pointer;
+}
+
+@media (min-width: 40rem) {
+  .menu-dugme {
+    display: none;
+  }
+
+  .menu {
+    display: flex;
+    flex-basis: auto;
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+}
+
+.karsilama {
+  padding-block: 4rem;
+  background: var(--renk-acik);
+}
+
+.karsilama h1 {
+  margin: 0 0 1rem;
+  max-width: 24ch;
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  line-height: 1.2;
+}
+
+.giris {
+  max-width: 40rem;
+  margin: 0 0 1.5rem;
+  color: var(--renk-soluk);
+  font-size: 1.125rem;
+}
+
+.dugme {
+  display: inline-block;
+  padding: 0.7rem 1.25rem;
+  border-radius: 0.375rem;
+  background: var(--renk-vurgu);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dugme:hover {
+  background: var(--renk-vurgu-koyu);
+}
+
+.bolum {
+  padding-block: 3rem;
+}
+
+.bolum.acik {
+  background: var(--renk-acik);
+}
+
+.bolum h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.5rem;
+}
+
+.kartlar {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.kart {
+  padding: 1.25rem;
+  border: 1px solid var(--renk-cizgi);
+  border-radius: 0.5rem;
+}
+
+.kart h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.kart p {
+  margin: 0;
+  color: var(--renk-soluk);
+}
+
+.alt {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--renk-cizgi);
+  color: var(--renk-soluk);
+  font-size: 0.875rem;
+}
