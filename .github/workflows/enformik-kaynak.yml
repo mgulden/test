@@ -20,7 +20,7 @@ jobs:
       - name: Platform kaynağını çek
         id: pull
         run: |
-                    npx --yes @enformik/cli@1.7.0 site source pull --json > pull.json
+          npx --yes @enformik/cli@1.7.0 site source pull --json > pull.json
           cat pull.json
           echo "created=$(jq -r .created pull.json)" >> "$GITHUB_OUTPUT"
         env:
