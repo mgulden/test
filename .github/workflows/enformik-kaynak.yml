@@ -20,7 +20,8 @@ jobs:
       - name: Platform kaynağını çek
         id: pull
         run: |
-          npx --yes ./tools/enformik-cli-1.4.0.tgz site source pull --json > pull.json
+          git show origin/cli:enformik-cli-1.7.0.tgz > "$RUNNER_TEMP/cli.tgz"
+          npx --yes --package="$RUNNER_TEMP/cli.tgz" -- enformik site source pull --json > pull.json
           cat pull.json
           echo "created=$(jq -r .created pull.json)" >> "$GITHUB_OUTPUT"
         env:
