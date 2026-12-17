@@ -12,7 +12,7 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: Kaynağı gönder (deneme)
+      - name: Kaynağı gönder
         run: npx --yes @enformik/cli@1.7.0 site source push
         env:
           ENFORMIK_CI_RULE: 38cce792-f2af-46d3-9695-2a4131f378f3
