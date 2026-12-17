@@ -12,10 +12,8 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: CLI'ı al
-        run: git show origin/cli:enformik-cli-1.7.0.tgz > "$RUNNER_TEMP/cli.tgz"
       - name: Kaynağı gönder (deneme)
-        run: npx --yes --package="$RUNNER_TEMP/cli.tgz" -- enformik site source push
+        run: npx --yes @enformik/cli@1.7.0 site source push
         env:
           ENFORMIK_CI_RULE: 38cce792-f2af-46d3-9695-2a4131f378f3
           ENFORMIK_ENVIRONMENT: 1ac1cc56-edda-4814-8514-a728a89803da
